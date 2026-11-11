@@ -106,13 +106,13 @@
       "locked": {
         "lastModified": 1767039857,
         "narHash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns=",
-        "owner": "NixOS",
+        "owner": "edolstra",
         "repo": "flake-compat",
         "rev": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
         "type": "github"
       },
       "original": {
-        "owner": "NixOS",
+        "owner": "edolstra",
         "repo": "flake-compat",
         "type": "github"
       }
@@ -176,26 +176,6 @@
       "original": {
         "owner": "nix-community",
         "repo": "home-manager",
-        "type": "github"
-      }
-    },
-    "intel-lpmd-flake": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1780884504,
-        "narHash": "sha256-smhI9ZUqPJ1LHhE0a01C38AVg9Sz7OnMaSLHDt44Rco=",
-        "owner": "dmfrpro",
-        "repo": "intel-lpmd-flake",
-        "rev": "226def6f3960505f2dfeabfb6b8299952ced856f",
-        "type": "github"
-      },
-      "original": {
-        "owner": "dmfrpro",
-        "repo": "intel-lpmd-flake",
         "type": "github"
       }
     },
@@ -265,7 +245,6 @@
     "root": {
       "inputs": {
         "agenix": "agenix",
-        "intel-lpmd-flake": "intel-lpmd-flake",
         "lanzaboote": "lanzaboote",
         "nixpkgs": "nixpkgs"
       }
