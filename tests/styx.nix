@@ -1,6 +1,5 @@
 {
   agenix,
-  aagl,
   lanzaboote,
 }: {
   name = "styx";
@@ -9,7 +8,6 @@
     imports = [
       ../hosts/styx.nix
       agenix.nixosModules.default
-      aagl.nixosModules.default
       lanzaboote.nixosModules.lanzaboote
     ];
 
