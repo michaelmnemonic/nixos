@@ -2,15 +2,10 @@
   description = "Nix configuration for several private host systems";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.05-small";
+    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable-small";
 
     agenix = {
       url = "github:yaxitech/ragenix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    intel-lpmd-flake = {
-      url = "github:dmfrpro/intel-lpmd-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -23,7 +18,6 @@
   outputs = {
     self,
     agenix,
-    intel-lpmd-flake,
     lanzaboote,
     nixpkgs,
   }: let
@@ -67,7 +61,6 @@
         modules = [
           ./hosts/styx.nix
           agenix.nixosModules.default
-          intel-lpmd-flake.nixosModules.default
           lanzaboote.nixosModules.lanzaboote
         ];
         specialArgs = {
@@ -112,7 +105,7 @@
         };
       in {
         pluto = pkgs.testers.nixosTest (import ./tests/pluto.nix {inherit agenix lanzaboote;});
-        styx = pkgs.testers.nixosTest (import ./tests/styx.nix {inherit agenix intel-lpmd-flake lanzaboote;});
+        styx = pkgs.testers.nixosTest (import ./tests/styx.nix {inherit agenix lanzaboote;});
         juno = pkgs.testers.nixosTest (import ./tests/juno.nix {inherit agenix;});
         flore = pkgs.testers.nixosTest (import ./tests/flore.nix {inherit agenix;});
       }
