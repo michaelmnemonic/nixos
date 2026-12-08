@@ -135,6 +135,6 @@
   system.autoUpgrade = {
     enable = true;
     allowReboot = false;
-    flake = "github:michaelmnemonic/nixos/charon-niri";
+    flake = "github:michaelmnemonic/nixos/feature/charon-niri";
   };
 }
