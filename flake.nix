@@ -2,15 +2,10 @@
   description = "Nix configuration for several private host systems";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.05-small";
 
     agenix = {
       url = "github:yaxitech/ragenix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    aagl = {
-      url = "github:ezKEa/aagl-gtk-on-nix/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -42,7 +37,6 @@
 
   outputs = {
     self,
-    aagl,
     agenix,
     intel-lpmd-flake,
     lanzaboote,
@@ -92,7 +86,6 @@
         system = "x86_64-linux";
         modules = [
           ./hosts/styx.nix
-          aagl.nixosModules.default
           agenix.nixosModules.default
           intel-lpmd-flake.nixosModules.default
           lanzaboote.nixosModules.lanzaboote
@@ -142,7 +135,7 @@
         };
       in {
         pluto = pkgs.testers.nixosTest (import ./tests/pluto.nix {inherit agenix lanzaboote;});
-        styx = pkgs.testers.nixosTest (import ./tests/styx.nix {inherit aagl agenix intel-lpmd-flake lanzaboote vibepanel voxtype;});
+        styx = pkgs.testers.nixosTest (import ./tests/styx.nix {inherit agenix intel-lpmd-flake lanzaboote vibepanel voxtype;});
         juno = pkgs.testers.nixosTest (import ./tests/juno.nix {inherit agenix;});
         flore = pkgs.testers.nixosTest (import ./tests/flore.nix {inherit agenix;});
       }

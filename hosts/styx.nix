@@ -14,10 +14,12 @@
     ../gui/niri.nix
     # Basic capabilities
     ../capabilities/chipcards.nix
+    ../capabilities/kiot.nix
     ../capabilities/mpv.nix
     ../capabilities/networking-with-network-manager.nix
     ../capabilities/pipewire.nix
     ../capabilities/printing.nix
+    ../capabilities/resolve-domains-with-unbound.nix
     ../capabilities/ssh.nix
     ../capabilities/steam.nix
     ../capabilities/virtual-surround.nix
@@ -76,12 +78,15 @@
 
   # List of system-wide packages
   environment.systemPackages = with pkgs; [
+    (kdePackages.callPackage ../pkgs/kiot {})
     firefox
+    google-chrome
   ];
 
   # Not all software is free
   nixpkgs.config.allowUnfreePredicate = pkg:
     builtins.elem (lib.getName pkg) [
+      "google-chrome"
       "libvgm" # dependency of fooyin
       "steam"
       "steam-original"
@@ -498,15 +503,22 @@
 
   services.thermald.enable = true;
 
+  # Allow usage of tpm chip
+  security.tpm2.enable = true;
+
+  ############
+  # Universe #
+  ############
+
+  # Expose this hosts information to home assistant
+  universe.kiot.enable = true;
+
   ############
   # Programs #
   ############
 
   # Enable direnv
   programs.direnv.enable = true;
-
-  # Zenless Zone Zero launcher
-  programs.sleepy-launcher.enable = true;
 
   # NixOS state version
   system.stateVersion = "24.05";
