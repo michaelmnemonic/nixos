@@ -2,7 +2,7 @@
   description = "Nix configuration for several private host systems";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.05-small";
+    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.11-small";
 
     agenix = {
       url = "github:yaxitech/ragenix";
