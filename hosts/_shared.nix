@@ -96,15 +96,16 @@
   # Enable direnv
   programs.direnv.enable = true;
 
-  # Enable flakes
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
-
-  # Garbage collect nix store
   nix.settings = {
+    # Garbage collect nix store
     auto-optimise-store = true;
+    # Allow useage of flakes
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+    # Add maik to trusted users
+    trusted-users = ["root" "maik"];
   };
 
   programs.git = {
