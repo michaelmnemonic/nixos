@@ -18,11 +18,12 @@
   kcoreaddons,
   kdbusaddons,
   kglobalaccel,
-  kidletime,
   ki18n,
+  kidletime,
   kio,
   knotifications,
   kservice,
+  libkscreen,
   pulseaudio-qt,
   solid,
   # other libraries
@@ -51,21 +52,22 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    qtbase
-    qtdeclarative
-    qtmqtt
     bluez-qt
     kcmutils
     kconfig
     kcoreaddons
     kdbusaddons
     kglobalaccel
-    kidletime
     ki18n
+    kidletime
     kio
     knotifications
     kservice
+    libkscreen
     pulseaudio-qt
+    qtbase
+    qtdeclarative
+    qtmqtt
     solid
     systemd
   ];
