@@ -30,13 +30,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "kiot";
-  version = "1910297e8f227a9e6c8b9889f7e3417b60277833";
+  version = "a79ed91f7386fd4bc15dde62a4b3199dd1a78ee1";
 
   src = fetchFromGitHub {
     owner = "davidedmundson";
     repo = "kiot";
     rev = finalAttrs.version;
-    hash = "sha256-TX+NBiegocrEA/w/wVvfR9ggiikVhm1kznD8RV1i21U=";
+    hash = "sha256-9scRELq6Jbr+9iB/ttWcvB16eOS6DqyRwVxw3596OQE=";
   };
 
   # Needs to be called with a scope providing Qt6/KF6, e.g.
