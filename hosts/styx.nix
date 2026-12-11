@@ -10,15 +10,13 @@
     ../hardware/styx.nix
     # Users
     ../users/maik.nix
-    # plasma desktop environment
-    ../gui/plasma.nix
+    # cosmic desktop environment
+    ../gui/cosmic.nix
     # Basic capabilities
     ../capabilities/chipcards.nix
-    ../capabilities/kiot.nix
     ../capabilities/mpv.nix
     ../capabilities/networking-with-network-manager.nix
     ../capabilities/pipewire.nix
-    ../capabilities/plasma-pim.nix
     ../capabilities/printing.nix
     ../capabilities/resolve-domains-with-unbound.nix
     ../capabilities/ssh.nix
@@ -65,7 +63,7 @@
       enable = true;
       user = "maik";
     };
-    plasma-login-manager.enable = true;
+    cosmic-greeter.enable = true;
   };
 
   # Fonts
@@ -76,14 +74,8 @@
 
   # List of system-wide packages
   environment.systemPackages = with pkgs; [
-    (kdePackages.callPackage ../pkgs/kiot {})
     firefox
-    fooyin
     google-chrome
-    kdePackages.neochat
-    kdePackages.tokodon
-    kdePackages.tokodon
-    transmission_4-qt
   ];
 
   # Not all software is free
@@ -324,13 +316,6 @@
 
   # Allow usage of tpm chip
   security.tpm2.enable = true;
-
-  ############
-  # Universe #
-  ############
-
-  # Expose this hosts information to home assistant
-  universe.kiot.enable = true;
 
   ############
   # Programs #
