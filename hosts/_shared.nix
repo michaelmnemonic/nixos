@@ -38,7 +38,7 @@
 
   # Hard-code host entries
   networking.extraHosts = ''
-    192.168.178.30 orpheus
+    192.168.1.1 orpheus
   '';
 
   # Use german internationalisation
