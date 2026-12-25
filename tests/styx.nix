@@ -1,7 +1,5 @@
 {
   agenix,
-  aagl,
-  intel-lpmd-flake,
   lanzaboote,
 }: {
   name = "styx";
@@ -10,8 +8,6 @@
     imports = [
       ../hosts/styx.nix
       agenix.nixosModules.default
-      aagl.nixosModules.default
-      intel-lpmd-flake.nixosModules.default
       lanzaboote.nixosModules.lanzaboote
     ];
 
