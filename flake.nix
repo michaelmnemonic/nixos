@@ -13,13 +13,24 @@
       url = "github:nix-community/lanzaboote/c1c5edd31802d181c8aa2c71588995d93425d650"; # v1.2.0
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    microvm = {
+      url = "github:microvm-nix/microvm.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    vscode-server = {
+      url = "github:nix-community/nixos-vscode-server";
+    };
   };
 
   outputs = {
     self,
     agenix,
     lanzaboote,
+    microvm,
     nixpkgs,
+    vscode-server,
   }: let
     # Define  architectures to build for 'forAllSystems'
     systems = [
@@ -64,6 +75,9 @@
           lanzaboote.nixosModules.lanzaboote
         ];
         specialArgs = {
+          inherit agenix;
+          inherit microvm;
+          inherit vscode-server;
         };
       };
     };
@@ -105,7 +119,7 @@
         };
       in {
         pluto = pkgs.testers.nixosTest (import ./tests/pluto.nix {inherit agenix lanzaboote;});
-        styx = pkgs.testers.nixosTest (import ./tests/styx.nix {inherit agenix lanzaboote;});
+        styx = pkgs.testers.nixosTest (import ./tests/styx.nix {inherit agenix lanzaboote microvm;});
         juno = pkgs.testers.nixosTest (import ./tests/juno.nix {inherit agenix;});
         flore = pkgs.testers.nixosTest (import ./tests/flore.nix {inherit agenix;});
       }

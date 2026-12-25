@@ -1,6 +1,7 @@
 {
   agenix,
   lanzaboote,
+  microvm,
 }: {
   name = "styx";
 
