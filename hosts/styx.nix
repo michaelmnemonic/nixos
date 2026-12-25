@@ -147,11 +147,13 @@
           devices = "wlp0s20f3";
           wake_on_lan = "d";
         };
-        sysfs = {
+        sysctl = {
           # Increase writeback time
-          "/proc/sys/vm/dirty_writeback_centisecs" = 1500;
+          "vm.dirty_writeback_centisecs" = 1500;
           # Disable nmi watchdog
-          "/proc/sys/kernel/nmi_watchdog" = 0;
+          "kernel.nmi_watchdog" = 0;
+        };
+        sysfs = {
           # Power save for audio
           "/sys/module/snd_hda_intel/parameters/power_save" = 0;
           # Power policy for PCI devices
@@ -183,11 +185,13 @@
           devices = "wlp0s20f3";
           wake_on_lan = "d";
         };
-        sysfs = {
+        sysctl = {
           # Increase writeback time
-          "/proc/sys/vm/dirty_writeback_centisecs" = 1500;
+          "vm.dirty_writeback_centisecs" = 1500;
           # Disable nmi watchdog
-          "/proc/sys/kernel/nmi_watchdog" = 0;
+          "kernel.nmi_watchdog" = 0;
+        };
+        sysfs = {
           # Power save for audio
           "/sys/module/snd_hda_intel/parameters/power_save" = 1;
           # Power policy for PCI devices
@@ -219,11 +223,13 @@
           devices = "wlp0s20f3";
           wake_on_lan = "d";
         };
-        sysfs = {
+        sysctl = {
           # Increase writeback time
-          "/proc/sys/vm/dirty_writeback_centisecs" = 1500;
+          "vm.dirty_writeback_centisecs" = 1500;
           # Disable nmi watchdog
-          "/proc/sys/kernel/nmi_watchdog" = 0;
+          "kernel.nmi_watchdog" = 0;
+        };
+        sysfs = {
           # Power save for audio
           "/sys/module/snd_hda_intel/parameters/power_save" = 1;
           # Power policy for PCI devices
@@ -255,11 +261,13 @@
           devices = "wlp0s20f3";
           wake_on_lan = "d";
         };
-        sysfs = {
+        sysctl = {
           # Increase writeback time
-          "/proc/sys/vm/dirty_writeback_centisecs" = 1500;
+          "vm.dirty_writeback_centisecs" = 1500;
           # Disable nmi watchdog
-          "/proc/sys/kernel/nmi_watchdog" = 0;
+          "kernel.nmi_watchdog" = 0;
+        };
+        sysfs = {
           # Power save for audio
           "/sys/module/snd_hda_intel/parameters/power_save" = 1;
           # Power policy for PCI devices
