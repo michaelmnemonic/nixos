@@ -1,4 +1,6 @@
-{pkgs ? import <nixpkgs> {}}:
+{
+  pkgs ? import <nixpkgs> {},
+}:
 pkgs.testers.nixosTest {
   name = "llama-cpp-socket-activation";
   nodes.machine = {

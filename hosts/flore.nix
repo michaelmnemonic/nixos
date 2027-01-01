@@ -34,16 +34,13 @@
     algorithm = "zstd";
   };
 
-  # Autologin with greetd
-  services.greetd = {
-    enable = true;
-    settings = rec {
-      initial_session = {
-        command = "${pkgs.kdePackages.plasma-workspace}/bin/startplasma-wayland";
-        user = "katrin";
-      };
-      default_session = initial_session;
+  # Manage displays with plasma login manager
+  services.displayManager = {
+    autoLogin = {
+      enable = true;
+      user = "katrin";
     };
+    plasma-login-manager.enable = true;
   };
 
   # Firewall configuration

@@ -2,7 +2,7 @@
   description = "Nix configuration for several private host systems";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.05-small";
+    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.11-small";
 
     agenix = {
       url = "github:yaxitech/ragenix";
@@ -19,13 +19,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    intel-lpmd-flake = {
-      url = "github:dmfrpro/intel-lpmd-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     lanzaboote = {
-      url = "github:nix-community/lanzaboote/7c9a54a7f87b4539ddbd8bda09a8a5f5f9361aa9"; # v1.1.0
+      url = "github:nix-community/lanzaboote/c1c5edd31802d181c8aa2c71588995d93425d650"; # v1.2.0
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -38,7 +33,6 @@
   outputs = {
     self,
     agenix,
-    intel-lpmd-flake,
     lanzaboote,
     nixpkgs,
     veila,
@@ -87,7 +81,6 @@
         modules = [
           ./hosts/styx.nix
           agenix.nixosModules.default
-          intel-lpmd-flake.nixosModules.default
           lanzaboote.nixosModules.lanzaboote
           veila.nixosModules.default
         ];
@@ -135,7 +128,7 @@
         };
       in {
         pluto = pkgs.testers.nixosTest (import ./tests/pluto.nix {inherit agenix lanzaboote;});
-        styx = pkgs.testers.nixosTest (import ./tests/styx.nix {inherit agenix intel-lpmd-flake lanzaboote vibepanel voxtype;});
+        styx = pkgs.testers.nixosTest (import ./tests/styx.nix {inherit agenix lanzaboote vibepanel voxtype;});
         juno = pkgs.testers.nixosTest (import ./tests/juno.nix {inherit agenix;});
         flore = pkgs.testers.nixosTest (import ./tests/flore.nix {inherit agenix;});
       }
