@@ -9,8 +9,23 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    vibepanel = {
+      url = "github:prankstr/vibepanel/8d09e7d358b3d83dc84f20466dee8414b73a9dbf"; # v0.17.2
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    voxtype = {
+      url = "github:peteonrails/voxtype/8d49248baa53f29cb33007c9625a37281c72e799"; # v0.7.5
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     lanzaboote = {
       url = "github:nix-community/lanzaboote/c1c5edd31802d181c8aa2c71588995d93425d650"; # v1.2.0
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    veila = {
+      url = "github:naurissteins/Veila";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -20,6 +35,9 @@
     agenix,
     lanzaboote,
     nixpkgs,
+    veila,
+    vibepanel,
+    voxtype,
   }: let
     # Define  architectures to build for 'forAllSystems'
     systems = [
@@ -36,6 +54,8 @@
           lanzaboote.nixosModules.lanzaboote
         ];
         specialArgs = {
+          inherit vibepanel;
+          inherit voxtype;
         };
       };
       juno = nixpkgs.lib.nixosSystem {
@@ -62,8 +82,11 @@
           ./hosts/styx.nix
           agenix.nixosModules.default
           lanzaboote.nixosModules.lanzaboote
+          veila.nixosModules.default
         ];
         specialArgs = {
+          inherit vibepanel;
+          inherit voxtype;
         };
       };
     };
@@ -105,7 +128,7 @@
         };
       in {
         pluto = pkgs.testers.nixosTest (import ./tests/pluto.nix {inherit agenix lanzaboote;});
-        styx = pkgs.testers.nixosTest (import ./tests/styx.nix {inherit agenix lanzaboote;});
+        styx = pkgs.testers.nixosTest (import ./tests/styx.nix {inherit agenix lanzaboote vibepanel voxtype;});
         juno = pkgs.testers.nixosTest (import ./tests/juno.nix {inherit agenix;});
         flore = pkgs.testers.nixosTest (import ./tests/flore.nix {inherit agenix;});
       }
